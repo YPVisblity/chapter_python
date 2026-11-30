@@ -51,11 +51,12 @@ label chapter4_1:
             ans_4_1 = renpy.input("請輸入要 import 的 OpenCV 核心函式庫模組名稱：", default="").strip()
 
         if ans_4_1 == "cv2":
+            scene virtual space with fade
             $ score += 1
             "aria" "(系統自動日誌) 成功載入 cv2 模組！幾百張圖片在 5 秒內完成批次去雜訊與色彩通道修復，影像完美恢復！"
             "【系統提示: 處理效率與品質評測優良。成功拯救行銷部的發表會素材!】"
             return
-
+            
         elif ans_4_1.lower() == "opencv":
             "aria" "(系統自動日誌) ModuleNotFoundError: No module named 'opencv'。注意：雖然外包裝叫 OpenCV，但 Python 導入時必須使用其核心縮寫！"
             jump ch4_1_input

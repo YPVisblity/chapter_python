@@ -11,7 +11,7 @@ default score = 0
 window auto hide
 label start:
 
-    scene black with fade
+    scene virtual space with fade
     show aria talk
 
     sys "【警告】日誌系統無法寫入，修復紀錄正在遺失。"

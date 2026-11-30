@@ -17,7 +17,7 @@ image question12:
     ypos 0.40
 
 label start:
-    scene black with fade
+    scene virtual space with fade
     show aria talk
     "員工休息區。廣播喇叭正傳出駭客留下的刺耳高頻雜訊(Noise)，福委會的點歌介面整個死當卡死。"
     "隔壁桌那位平時自稱『程式大神』的豬隊友同事一臉自信地走過來。"

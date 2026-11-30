@@ -10,7 +10,7 @@ default aria_trust = 0
 default score = 0
 
 label start:
-    scene black with fade
+    scene virtual space with fade
     show aria talk
 
     sys "【警告】第三層資料通道堵塞。任務順序無法判斷。"

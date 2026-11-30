@@ -18,7 +18,7 @@ image question13:
     ypos 0.40
 
 label start:
-    scene black with fade
+    scene virtual space with fade
     show aria talk
     "終於來到了最深處的總機房大門前。然而大門被厚重的電子鎖鎖死，畫面上顯示出駭客最後的嘲諷字條。"
     "字條 『想要重啟系統？密碼隱藏在底層的加密文字檔中。但本大門只接受語音聲學頻率解鎖，你們的語音模組已經被我報廢了，慢慢猜吧！』"

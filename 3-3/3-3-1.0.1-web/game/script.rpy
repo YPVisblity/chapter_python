@@ -10,7 +10,7 @@ default aria_trust = 0
 default score = 0
 
 label start:
-    scene black with fade
+    scene virtual space with fade
     show aria talk
 
     sys "【警告】第三層核心地圖損壞。節點連線無法判斷。"

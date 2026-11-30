@@ -15,9 +15,11 @@ default mpl_done = False
 
 label start:
     label chapter_mpl:
+        scene red server room
     "財務部辦公室。整面牆的螢幕上，原本應該顯示營收走勢的儀表板，現在只剩下一片扭曲的線條。"
     boss "完蛋了！財務長剛剛說，下午的報告要用這張圖，可是圖表整個亂掉了！"
     sys "【警報】視覺化模組異常。圖表輸出錯誤。"
+    scene virtual space
 
     show aria talk:
         zoom 1.2

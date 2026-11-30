@@ -12,7 +12,7 @@ default score = 0
 label start:
     window auto hide
 
-    scene black with fade
+    scene virtual space with fade
     show aria talk
 
     sys "【警告】情報爬蟲被網站拒絕，外部資料無法取得。"
