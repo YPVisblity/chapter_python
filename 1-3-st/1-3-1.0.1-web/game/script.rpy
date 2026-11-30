@@ -13,7 +13,6 @@ label start:
     show prelude2closeeyes:
         xalign 0.5
         yalign 0.5
-
     "【補充教學】第 1 章第三關・等差數列"
     "這段不是必看的。如果你在題目 4 卡關了，可以先看看這裡。"
 

@@ -196,7 +196,7 @@ label chapter1_1:
                 "ANS2.png"
                 zoom 3 
 
-            $ score += 10
+            # $ score += 10
 
             show aria talk:
                 zoom 1.2
@@ -218,7 +218,6 @@ label chapter1_1:
 
             aria "PyBryt測試失敗：SyntaxError。這比較像 C 語言，Python 不需要宣告型別，也不用分號結尾。"
         
-            $ score = score - 15
             jump chapter1_1
           
             
@@ -228,7 +227,6 @@ label chapter1_1:
                 "ANS4.png"
                 zoom 2.5         
 
-            $  score = score - 15
             aria "PyBryt測試失敗：SyntaxError。這是BASIC的語法。我們需要的是Python喔。"
             aria "記住：Python 直接寫 x = 10 就好，非常簡潔。"
             jump chapter1_1
@@ -274,7 +272,6 @@ label chapter1_2:
                 hide question10 with dissolve
                 window auto
 
-                $ score += 10
                 show aria talk:
                     zoom 1.2
                     right
@@ -287,7 +284,6 @@ label chapter1_2:
                 hide question10 with dissolve
                 window auto
 
-                $  score = score -  15
                 aria  "測試失敗：數值硬編碼 (Hardcoded)。這樣寫是固定折扣20元，不是20%%。如果 total變了，這個數字就不對了。"
                 jump chapter1_2
 
@@ -295,7 +291,6 @@ label chapter1_2:
                 hide question10 with dissolve
                 window auto
 
-                $  score = score -  15
                 aria  "測試失敗：TypeError。這樣 discount 變成字串了，字串不能拿來跟整數做相減運算。"
                 jump chapter1_2
 
@@ -340,7 +335,6 @@ label chapter1_3:
                 window auto
                 
   
-                $ score += 10
                 
                 hide aria default
                 show aria talk:
@@ -354,7 +348,6 @@ label chapter1_3:
                 hide question6 with dissolve
                 window auto
 
-                $  score = score - 15
                 aria  "這是一個解法，但不是引發無限迴圈的根本原因。看看i這個變數，它有在迴圈裡面被改變嗎？"
                 jump chapter1_3
 
@@ -362,7 +355,6 @@ label chapter1_3:
                 hide question6 with dissolve
                 window auto
 
-                $  score = score - 15
                 aria  "這樣的話 i 根本不會被印出來。想想：迴圈什麼時候才會停下來？"
                 jump chapter1_3
 
@@ -379,7 +371,6 @@ label ch1_3b:
 
         menu:
             "佇列（Queue）— 先進先出（FIFO）":
-                $ score += 10
                 
 
                 hide aria default
@@ -392,12 +383,10 @@ label ch1_3b:
                 jump chapter1_clear
 
             "堆疊（Stack）— 後進先出（LIFO）":
-                $  score = score -  15
                 aria  "堆疊是後進先出。想像你在排隊買票，先排的人先買到——這是哪種結構？"
                 jump ch1_3b
 
             "字典（Dict）— 鍵值對應":
-                $  score = score -  15
                 aria  "字典適合用『名稱』查找對應資料，但不擅長管理順序和進出。"
                 jump ch1_3b
 
@@ -408,7 +397,7 @@ label chapter1_clear:
         show aria talk:
             zoom 1.2
             right
-        aria  "累計總得分:[score] 分。\nLayer 1密室修復完成！你做得很好。"
+        aria  "Layer 1密室修復完成！你做得很好。"
         aria "接下來是 Layer 2，那裡的 AI 輔助會少一點，你需要由自己負責主要部份了。"
 
         show aria default:

@@ -71,7 +71,7 @@ label start:
     
 label teach_def:
     window auto hide
-    scene black with fade
+    scene virtual space
 
     aria "如果我們要寫一個自用的程式的話"
     aria "這時候，就可以使用 def。"
