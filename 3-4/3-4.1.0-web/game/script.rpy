@@ -10,7 +10,7 @@ default aria_trust = 0
 default score = 0
 
 label start:
-    scene black
+    scene virtual space
     show aria talk
     aria "現在們我來到第三層了~"
     aria "這層的最開始也要進行慣例的員工培訓，配備有基本部份的教學還有進階部份的教學，那user你想進行哪種呢，雖然兩種都能重複進行啦~"
@@ -27,7 +27,7 @@ label start:
             jump advanced_path
 
 label basic_path:
-    scene black with fade
+    scene virtual space with fade
     show aria talk
 
     aria "好，那我們先從基礎篇開始。"
@@ -54,7 +54,7 @@ label basic_path:
             return
 
 label advanced_path:
-    scene black with fade
+    scene virtual space with fade
     show aria talk
 
     aria "那我們進入進階篇。"
