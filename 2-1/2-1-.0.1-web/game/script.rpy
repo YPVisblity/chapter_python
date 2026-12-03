@@ -47,24 +47,10 @@ default error_start_time = 0
 default fix_duration = 0
 
 label start:
-    "實驗開始。"
+    "任務開始。"
     $ mark_error_occurred()
 
-    menu:
-        "接受 AI 建議":
-            $ ai_accept_count += 1
-            "【系統提示】你點了接受！"
-        "拒絕 AI 建議":
-            $ ai_reject_count += 1
-            "【系統提示】你點了拒絕！"
-
-    $ mark_error_fixed()
-
-    # 直接把數值印出來看
-    "【Debug 資訊】"
-    "接受次數：[ai_accept_count]"
-    "拒絕次數：[ai_reject_count]"
-    "修復耗時：[fix_duration] 秒"
+    
 
     "昏暗的企業伺服器機房。冷白燈光打在密密麻麻的機架上，警示燈不停閃爍紅光。"
     scene red server room
