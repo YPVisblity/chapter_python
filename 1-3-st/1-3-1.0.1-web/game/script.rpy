@@ -10,6 +10,8 @@ define boss = Character("老闆", color="#FFD700")     # 遠端連線的上司
 default aria_trust = 0
 default score = 0
 label start:
+    scene virtual space with fade
+
     show prelude2closeeyes:
         xalign 0.5
         yalign 0.5

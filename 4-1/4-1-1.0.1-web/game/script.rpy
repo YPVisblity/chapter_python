@@ -1,4 +1,11 @@
-# 第 4 章第一關
+# ============================================================
+# 4-1 圖片處理（OpenCV）— 精簡版
+# 題目：Q1 讀取圖片、Q2 去雜訊（高斯模糊）、Q3 儲存結果
+# 注意：這份檔案有 label start 和角色定義，只能放在獨立測試專案；
+#       放進完整專案前，請刪掉「角色定義」「初始值設定」「label start」，
+#       並在主線用 jump img_1 進入。
+# ============================================================
+
 # 角色定義
 define p = Character("你", color="#00FFCC")
 define aria = Character("ARIA", color="#FF9FE5", image="aria")
@@ -9,61 +16,117 @@ define boss = Character("老闆", color="#FFD700")
 default aria_trust = 0
 default score = 0
 
-image question9:
-    "question9.png"
-    zoom 3.5
-    anchor (0.5, 0.5)
-    xpos 0.35
-    ypos 0.40
 
 label start:
-    scene black with fade
+    scene red server room with fade
     show aria talk
-    "整棟辦公大樓的燈光突然熄滅。幾秒後,紅色的應援燈緩緩亮起,四周的虛擬數據走廊開始崩解。"
-    sys "【終極警報】Null-Void 發現防線被破,正在切斷 AI 助理的雲端算力!"
-    aria "啊……我的核心連線……要被切斷了……"
-    "ARIA 的身體開始變得半透明,全息投影斷斷續續,發出沙沙的雜訊聲。"
-    aria "接下來的 Layer 4……多媒體應用……我的參與度將降到 20%% 甚至 0%%……我只能提供極少提示,甚至……甚至無法幫你寫任何一行 Code……"
-    p "ARIA!撐住啊!"
-    aria "相信……你自己的……應用能力……行銷部……OpenCV……"
-    "【系統提示:AI 助理 ARIA 已斷線,進入離線託管狀態。接下來的關卡將由學生完全主導。】"
-    jump chapter4_1
-
-
+    sys "【終極警報】Null-Void 正在切斷 AI 助理的雲端算力！"
+    aria "我的參與度……將降到 20%% 甚至 0%%……接下來，只能靠你了……"
+    "ARIA 在空中敲下最後一行指令，隨即消失。"
+    "import cv2"
+    hide aria
+    jump img_1
 
 
 # ==========================================
-    # 4-1：OpenCV 批次去雜訊
-    # ==========================================
-label chapter4_1:
-    "行銷部辦公區。桌上散落著週一盛大發表會的企劃書,螢幕上的產品宣傳圖全部被駭客加上了厚重的條紋雜訊與惡意色偏。"
-    boss "完蛋了,幾百張 KOL 合作素材和產品圖全毀了!AI 現在只在螢幕上吐出三個字:『OpenCV』,然後就完全死機了!"
-    p "沒時間指望 AI 了。只能我自己寫自動化批次修復腳本了。"
-    "畫面上是一片空白的編輯器，你必須在代碼開頭引入正確的 OpenCV 函式庫名稱。"
-        
-    "【編輯器提示】"
+# 4-1：圖片處理（OpenCV 批次去雜訊）
+# ==========================================
+label img_1:
+    scene virtual space with fade
+    "行銷部辦公區。週一發表會的產品圖，全被駭客加上了條紋雜訊。"
+    boss "幾百張素材全毀了！你得趕快寫腳本修復！"
+    p "ARIA 已經幫我載入 cv2 了。剩下三步：讀取、去雜訊、存檔。"
 
-    label ch4_1_input:
-        show question9 with dissolve
-        window show
 
-        python:
-            ans_4_1 = renpy.input("請輸入要 import 的 OpenCV 核心函式庫模組名稱：", default="").strip()
+# ---- 第 1 題：讀取圖片 ----
+label img_q2:
+    "第一步：把圖片檔 poster.png 讀進程式。"
+    menu:
+        # "選項 A：\nimg = cv2.imread('poster.png')":
+        "選項 A：\n{image=question1} ":
+            image question1:
+                "question1.png"
+                zoom 3 
+            sys "讀取成功。提醒：路徑寫錯時，imread 不會報錯，只會回傳 None。"
+            jump img_q3
 
-        if ans_4_1 == "cv2":
-            scene virtual space with fade
-            $ score += 1
-            "aria" "(系統自動日誌) 成功載入 cv2 模組！幾百張圖片在 5 秒內完成批次去雜訊與色彩通道修復，影像完美恢復！"
-            "【系統提示: 處理效率與品質評測優良。成功拯救行銷部的發表會素材!】"
-            return
-            
-        elif ans_4_1.lower() == "opencv":
-            "aria" "(系統自動日誌) ModuleNotFoundError: No module named 'opencv'。注意：雖然外包裝叫 OpenCV，但 Python 導入時必須使用其核心縮寫！"
-            jump ch4_1_input
-        else:
-            $  score = score -  15
-            "aria" "(系統自動日誌) 無法辨識的模組。發表會迫在眉睫，行銷部亂成一團！"
-              
-            jump ch4_1_input
+        # "選項 B：\nimg = cv2.open('poster.png')":
+        "選項 B：\n{image=question2} ":
+            image question2:
+                "question2.png"
+                zoom 3 
+            sys "AttributeError：cv2 沒有 open 這個函式。讀圖的函式是 im 加上 read。"
+            jump img_q2
 
-            
+        # "選項 C：\nimg = cv2.imshow('poster.png')":
+        "選項 C：\n{image=question3} ":
+            image question3:
+                "question3.png"
+                zoom 3 
+            sys "imshow 是『顯示圖片視窗』，不是讀檔。"
+            jump img_q2
+
+
+# ---- 第 2 題：去雜訊（高斯模糊）----
+label img_q3:
+    "第二步：去除雜訊。高斯模糊的核大小必須是奇數。"
+    menu:
+        # "選項 A：\nclean = cv2.GaussianBlur(img, (5, 5), 0)":
+        "選項 A：\n{image=question4} ":
+            image question4:
+                "question4.png"
+                zoom 2 
+            sys "執行成功。核越大越模糊，細節也會越少。"
+            jump img_q4
+
+        # "選項 B：\nclean = cv2.GaussianBlur(img, (4, 4), 0)":
+        "選項 B：\n{image=question5} ":
+            image question5:
+                "question5.png"
+                zoom 2 
+            sys "error：核大小必須是正奇數，4 是偶數。"
+            jump img_q3
+
+        # "選項 C：\nclean = cv2.GaussianBlur(img, 5)":
+        "選項 C：\n{image=question6} ":
+            image question6:
+                "question6.png"
+                zoom 2 
+            sys "TypeError：核大小要寫成 (寬, 高)，還需要標準差參數。"
+            jump img_q3
+
+
+# ---- 第 3 題：儲存結果 ----
+label img_q4:
+    "第三步：把處理好的圖片存成檔案。"
+    menu:
+        # "選項 A：\ncv2.imwrite('fixed.png', clean)":
+        "選項 A：\n{image=question7} ":
+            image question7:
+                "question7.png"
+                zoom 3 
+            sys "儲存成功。imwrite 的順序是：檔名在前，圖片資料在後。"
+            jump img_clear
+
+        # "選項 B：\ncv2.imwrite(clean, 'fixed.png')":
+        "選項 B：\n{image=question8} ":
+            image question8:
+                "question8.png"
+                zoom 3 
+            sys "參數順序顛倒了，第一個必須是檔名。"
+            jump img_q4
+
+        # "選項 C：\ncv2.save('fixed.png', clean)":
+        "選項 C：\n{image=question9} ":
+            image question9:
+                "question9.png"
+                zoom 3 
+            sys "AttributeError：cv2 沒有 save。寫入圖片的函式是 im 加上 write。"
+            jump img_q4
+
+
+label img_clear:
+    "幾百張圖片在 5 秒內完成修復，影像完美恢復！"
+    boss "太好了！發表會有救了！"
+    p "多虧了 ARIA 最後留下的那一行。"
+    return
